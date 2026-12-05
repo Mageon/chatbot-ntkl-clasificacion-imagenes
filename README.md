@@ -220,7 +220,7 @@ Cloudflare Tunnel (API_URL) → Flask API en servidor local
 3. Selecciona el repositorio: `Mageon/chatbot-ntkl-clasificacion-imagenes`
 4. Especifica el archivo principal: `app.py`
 5. En Settings → Secrets, agrega:
-   - `API_URL`: URL del Cloudflare Tunnel (se configura después de iniciar el túnel)
+   - `API_URL`: `https://dried-intense-parenting-openings.trycloudflare.com`
 
 ### Configuración de .streamlit
 
@@ -283,6 +283,15 @@ El script iniciará automáticamente el API y el túnel.
 4. En Streamlit Cloud, ve a Settings → Secrets y actualiza la variable `API_URL` con la URL del túnel
 
 **Nota:** Cloudflare Tunnel genera URLs efímeras que cambian cada vez que se reinicia. Para URLs persistentes, considera usar un servidor permanente.
+
+### URL Pública de la Aplicación
+
+La aplicación está desplegada y funcional.
+
+**API Backend (Flask)**: `https://dried-intense-parenting-openings.trycloudflare.com`
+- Endpoint principal: `/predict` (clasificación de imágenes)
+- Endpoint chatbot: `/chat`
+- Estado del servicio: `/health`
 
 ## Licencia
 
