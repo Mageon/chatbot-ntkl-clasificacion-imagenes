@@ -1,61 +1,138 @@
-# Chatbot NTKL con Clasificación de Imágenes
+# Clasificador de Placas Grundfos - Sistema Integrado
 
-Chatbot inteligente para soporte técnico de bombas Grundfos con clasificación visual de placas de identificación usando ResNet50.
+[![Python](https://img.shields.io/badge/python-3.x-blue)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/flask-2.x-green)](https://flask.palletsprojects.com/)
+[![Streamlit](https://img.shields.io/badge/streamlit-1.x-red)](https://streamlit.io/)
 
-## Características
+Sistema de clasificación de imágenes de placas de bombas que identifica si una placa corresponde a marca **Grundfos** u otros fabricantes, integrado con un chatbot inteligente.
 
-- **Clasificación de intenciones** (TF-IDF + LinearSVC): Detecta qué quiere el usuario
-- **Clasificación visual** (TensorFlow/Keras ResNet50): Identifica si una placa es Grundfos u otro fabricante
-- **Flujo conversacional multi-paso**: Maneja estado (esperando localidad, esperando imagen)
-- **Roles de usuario**: `final` (usuario final) y `distribuidor` (distribuidor autorizado)
-- **Upload de imágenes**: Drag-and-drop en terminal, validación de formato y existencia
+## 🚀 Características
 
-## Tecnologías
+- 🤖 **Clasificación de imágenes** con IA (ResNet50)
+- 💬 **Chatbot** con clasificación de intenciones (TF-IDF + LinearSVC)
+- 📊 **Métricas en tiempo real** de uso
+- 📁 **Múltiples formatos** de imagen soportados
+- 🌐 **API REST** con Flask para integración externa
+
+## 🏗️ Arquitectura
+
+### Backend API (api.py)
+- **Framework**: Flask REST API
+- **Puerto**: 5000
+
+#### Endpoints:
+| Endpoint | Método | Descripción |
+|----------|--------|-------------|
+| `/` | GET | Información de la API |
+| `/health` | GET | Estado del servidor y modelo |
+| `/metrics` | GET | Métricas de rendimiento |
+| `/chat` | POST | Chatbot inteligente |
+| `/predict` | POST | Clasificar imagen |
+
+### Frontend (app.py)
+- **Framework**: Streamlit
+- **Puerto**: 8501
+- **Pestañas**: Chatbot | Clasificador
+
+## 🛠️ Tecnologías
 
 - Python 3.10+
-- scikit-learn (TF-IDF, LinearSVC)
+- Flask (API REST)
+- Streamlit (Frontend)
 - TensorFlow/Keras (ResNet50)
-- NLTK (procesamiento español: tokenización, stemming, stopwords)
+- scikit-learn (TF-IDF, LinearSVC)
+- NLTK (procesamiento español)
 
-## Instalación
+## 📥 Instalación
 
 ```bash
-# Clonar repositorio
-git clone https://github.com/TU_USUARIO/chatbot-ntkl-clasificacion-imagenes.git
-cd chatbot-ntkl-clasificacion-imagenes
-
-# Crear entorno virtual
-python -m venv venv
-venv\Scripts\activate  # Windows
-# source venv/bin/activate  # Linux/Mac
-
 # Instalar dependencias
 pip install -r requirements.txt
 
-# Descargar modelo NLTK (primera vez)
-python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords')"
+# Crear entorno virtual (recomendado)
+python -m venv venv
+venv\Scripts\activate
+
+# Primer ejecución
+python api.py
 ```
 
-## Uso
+## ▶️ Uso
 
+### Opción 1: Streamlit (interfaz web)
 ```bash
-# Chatbot principal (interactivo)
-python chatbot_unificado.py
+# En terminales separadas:
+python api.py                    # Terminal 1
+streamlit run app.py --server.port 8501  # Terminal 2
 
-# Ejecutar tests
-python -m pytest tests/
+# Abrir en navegador:
+# http://localhost:8501
 ```
 
-### Flujo de clasificación de imagen
+### Opción 2: Terminal interactiva
+```bash
+python chatbot_unificado.py
+```
 
-1. Usuario escribe: `"clasificar imagen"` o `"analizar foto de bomba"`
-2. Chatbot pide: `"Arrastra la imagen aquí o escribe la ruta completa"`
-3. Usuario arrastra archivo (Windows) o escribe ruta
-4. Chatbot clasifica y muestra: `"Grundfos (92.34%)"` u `"Otros fabricantes (87.12%)"`
+### Ejecutar tests
+```bash
+python tests/test_final.py
+```
 
-**Formatos soportados**: `.jpg`, `.jpeg`, `.png`, `.bmp`, `.tiff`, `.webp`
+## 🎯 Uso Streamlit
 
-## Estructura del proyecto
+### Chatbot
+Escribe preguntas como:
+- "hola"
+- "mi bomba tiene garantia"
+- "distribuidor en Monterrey"
+
+### Clasificador
+1. Ve a la pestaña "Clasificador"
+2. Sube una imagen de placa de bomba
+3. Obtén la clasificación
+
+**Formatos soportados**: JPG, JPEG, PNG, BMP, TIFF, WEBP (máx. 5MB)
+
+## 📊 Métricas de Clasificación
+
+| Clase | Descripción |
+|-------|-------------|
+| Grundfos | Placas de bombas Grundfos |
+| Otros fabricantes | Placas de otras marcas |
+
+### Intenciones Chatbot
+
+**Usuario Final**: saludo, consultar_horario, consultar_catalogo, consultar_devolucion, consultar_garantia, consultar_soporte, consultar_distribuidor, despedida
+
+**Distribuidor**: consultar_manual, consultar_entregas, consultar_garantia
+
+## 📁 Estructura del proyecto
+
+```
+├── api.py                  # Backend Flask
+├── app.py                  # Frontend Streamlit
+├── requirements.txt        # Dependencias
+├── DOCUMENTACION.md        # Documentación completa
+├── chatbot_unificado.py    # Lógica del chatbot
+├── clasificador_visual.py  # Clasificador de imágenes
+├── intenciones.py          # Definición de intenciones
+├── api.log                 # Registros del servidor
+├── modelos/
+│   └── clasificador_grundfos.keras
+├── imgs/                   # Dataset de entrenamiento
+└── tests/
+    └── test_final.py
+```
+
+## 🧪 Pruebas pasadas
+
+Todas las pruebas verificadas:
+- ✅ 8/8 intenciones básicas de usuario final
+- ✅ 3/3 intenciones exclusivas de distribuidor
+- ✅ Manejo de datecode en garantías
+- ✅ Búsqueda de distribuidores por ciudad
+- ✅ Clasificación de imágenes: Grundfos (84.52%)
 
 ```
 ├── chatbot_unificado.py      # Chatbot principal con flujo de imágenes

@@ -1,12 +1,7 @@
-#!/usr/bin/env python3
-"""
-API Flask para clasificación de placas de bombas Grundfos usando ResNet50.
-Wrapper sobre el modelo entrenado en modelos/clasificador_grundfos.keras
-"""
-
 import io
 import logging
 import time
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -16,10 +11,14 @@ from werkzeug.utils import secure_filename
 
 # Cargar TensorFlow/Keras
 import tensorflow as tf
-from tensorflow.keras.applications.resnet50 import preprocess_input
+preprocess_input = tf.keras.applications.resnet50.preprocess_input
 
 # Configurar logging
 logging.basicConfig(filename="api.log", level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+
+# Agregar path del proyecto para importar chatbot
+sys.path.insert(0, str(Path(__file__).parent))
+from chatbot_unificado import generar_respuesta
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # Límite 5 MB
@@ -110,7 +109,50 @@ def home():
         "mensaje": "API Flask activa - Clasificador de placas Grundfos",
         "modelo": "ResNet50 (entrenado personalizado)",
         "clases": CLASES,
-        "endpoints": ["/predict", "/health", "/metrics"]
+        "endpoints": ["/predict", "/health", "/metrics", "/chat"]
+    })
+
+
+@app.post("/chat")
+def chat():
+    """
+    Endpoint de chatbot para consultas de texto.
+
+    Entrada: JSON con campos:
+      - mensaje: str (obligatorio)
+      - usuario_tipo: str ("final" o "distribuidor", default: "final")
+      - datecode: str (YYYY-MM-DD, opcional, para garantía distribuidor)
+      - localidad: str (opcional, para buscar distribuidor cercano)
+
+    Salida: JSON con intencion, puntaje, respuesta y metadatos
+    """
+    data = request.get_json(force=True)
+    if not data or "mensaje" not in data:
+        METRICAS["errores"] += 1
+        return jsonify({"error": "Se requiere campo 'mensaje'"}), 400
+
+    mensaje = data.get("mensaje", "")
+    usuario_tipo = data.get("usuario_tipo", "final")
+    datecode = data.get("datecode")
+    localidad = data.get("localidad")
+
+    try:
+        resultado = generar_respuesta(
+            mensaje,
+            usuario_tipo=usuario_tipo,
+            datecode=datecode,
+            localidad=localidad
+        )
+    except Exception as e:
+        METRICAS["errores"] += 1
+        logging.exception("Error en chatbot: %s", mensaje)
+        return jsonify({"error": f"Error interno: {str(e)}"}), 500
+
+    return jsonify({
+        "intencion": resultado.get("intencion"),
+        "puntaje": resultado.get("puntaje"),
+        "respuesta": resultado.get("respuesta"),
+        "localidad_proporcionada": resultado.get("localidad_proporcionada")
     })
 
 

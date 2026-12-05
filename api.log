@@ -1,0 +1,93 @@
+2026-12-05 02:46:17,083 INFO Modelo cargado desde modelos\clasificador_grundfos.keras
+2026-12-05 02:46:17,097 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.100.22:5000
+2026-12-05 02:46:17,097 INFO [33mPress CTRL+C to quit[0m
+2026-12-05 02:48:34,986 INFO 127.0.0.1 - - [05/Dec/2026 02:48:34] "GET /health HTTP/1.1" 200 -
+2026-12-05 02:48:37,864 INFO predict archivo=imgstestplacas_testZS_2024_00374-P51360-1c616d26-fff6-456c-889b-89dcd83dcaef_jpg.rf.280f625f324d5183697e926363f7287d.jpg clase=Grundfos conf=0.8452 lat_ms=840.6
+2026-12-05 02:48:37,865 INFO 127.0.0.1 - - [05/Dec/2026 02:48:37] "POST /predict HTTP/1.1" 200 -
+2026-12-05 02:48:50,820 INFO predict archivo=imgstestplacas_testZS_2024_00375-P56299-5748930f-747d-4c45-97ff-06e58107c4c7_jpg.rf.b4d91daa5faa49a5b1784b81d57ef83f.jpg clase=Otros fabricantes conf=0.5723 lat_ms=99.2
+2026-12-05 02:48:50,821 INFO 127.0.0.1 - - [05/Dec/2026 02:48:50] "POST /predict HTTP/1.1" 200 -
+2026-12-05 02:49:10,549 INFO 127.0.0.1 - - [05/Dec/2026 02:49:10] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 02:49:12,647 INFO 127.0.0.1 - - [05/Dec/2026 02:49:12] "GET / HTTP/1.1" 200 -
+2026-12-05 03:01:00,616 INFO 127.0.0.1 - - [05/Dec/2026 03:01:00] "GET /health HTTP/1.1" 200 -
+2026-12-05 03:01:02,655 INFO 127.0.0.1 - - [05/Dec/2026 03:01:02] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 03:09:55,413 INFO 127.0.0.1 - - [05/Dec/2026 03:09:55] "GET / HTTP/1.1" 200 -
+2026-12-05 04:24:18,758 INFO 127.0.0.1 - - [05/Dec/2026 04:24:18] "GET / HTTP/1.1" 200 -
+2026-12-05 04:24:19,015 INFO 127.0.0.1 - - [05/Dec/2026 04:24:19] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-12-05 04:24:59,585 INFO 127.0.0.1 - - [05/Dec/2026 04:24:59] "GET /health HTTP/1.1" 200 -
+2026-12-05 04:25:01,648 INFO 127.0.0.1 - - [05/Dec/2026 04:25:01] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 04:31:43,965 INFO 127.0.0.1 - - [05/Dec/2026 04:31:43] "GET / HTTP/1.1" 200 -
+2026-12-05 04:59:27,803 INFO Modelo cargado desde modelos\clasificador_grundfos.keras
+2026-12-05 04:59:27,816 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.100.22:5000
+2026-12-05 04:59:27,816 INFO [33mPress CTRL+C to quit[0m
+2026-12-05 05:01:48,290 INFO Modelo cargado desde modelos\clasificador_grundfos.keras
+2026-12-05 05:01:48,300 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.100.22:5000
+2026-12-05 05:01:48,300 INFO [33mPress CTRL+C to quit[0m
+2026-12-05 05:04:41,635 INFO Modelo cargado desde modelos\clasificador_grundfos.keras
+2026-12-05 05:04:41,644 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.100.22:5000
+2026-12-05 05:04:41,644 INFO [33mPress CTRL+C to quit[0m
+2026-12-05 05:08:21,656 INFO Modelo cargado desde modelos\clasificador_grundfos.keras
+2026-12-05 05:08:21,664 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.100.22:5000
+2026-12-05 05:08:21,664 INFO [33mPress CTRL+C to quit[0m
+2026-12-05 05:13:03,004 INFO Modelo cargado desde modelos\clasificador_grundfos.keras
+2026-12-05 05:13:03,012 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.100.22:5000
+2026-12-05 05:13:03,012 INFO [33mPress CTRL+C to quit[0m
+2026-12-05 05:14:35,623 INFO 127.0.0.1 - - [05/Dec/2026 05:14:35] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:14:37,652 INFO 127.0.0.1 - - [05/Dec/2026 05:14:37] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 05:14:45,686 INFO 127.0.0.1 - - [05/Dec/2026 05:14:45] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:14:47,730 INFO 127.0.0.1 - - [05/Dec/2026 05:14:47] "POST /chat HTTP/1.1" 200 -
+2026-12-05 05:14:49,791 INFO 127.0.0.1 - - [05/Dec/2026 05:14:49] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:14:51,836 INFO 127.0.0.1 - - [05/Dec/2026 05:14:51] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 05:16:49,008 INFO 127.0.0.1 - - [05/Dec/2026 05:16:49] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:16:51,059 INFO 127.0.0.1 - - [05/Dec/2026 05:16:51] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 05:17:20,423 INFO 127.0.0.1 - - [05/Dec/2026 05:17:20] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:17:22,467 INFO 127.0.0.1 - - [05/Dec/2026 05:17:22] "POST /chat HTTP/1.1" 200 -
+2026-12-05 05:17:24,524 INFO 127.0.0.1 - - [05/Dec/2026 05:17:24] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:17:26,566 INFO 127.0.0.1 - - [05/Dec/2026 05:17:26] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 05:17:35,541 INFO 127.0.0.1 - - [05/Dec/2026 05:17:35] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:17:37,596 INFO 127.0.0.1 - - [05/Dec/2026 05:17:37] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 05:18:03,792 INFO 127.0.0.1 - - [05/Dec/2026 05:18:03] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:18:05,847 INFO 127.0.0.1 - - [05/Dec/2026 05:18:05] "POST /chat HTTP/1.1" 200 -
+2026-12-05 05:18:07,909 INFO 127.0.0.1 - - [05/Dec/2026 05:18:07] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:18:09,961 INFO 127.0.0.1 - - [05/Dec/2026 05:18:09] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 05:18:30,291 INFO 127.0.0.1 - - [05/Dec/2026 05:18:30] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:18:32,334 INFO 127.0.0.1 - - [05/Dec/2026 05:18:32] "POST /chat HTTP/1.1" 200 -
+2026-12-05 05:18:34,390 INFO 127.0.0.1 - - [05/Dec/2026 05:18:34] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:18:36,421 INFO 127.0.0.1 - - [05/Dec/2026 05:18:36] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 05:19:29,491 INFO 127.0.0.1 - - [05/Dec/2026 05:19:29] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:19:31,623 INFO 127.0.0.1 - - [05/Dec/2026 05:19:31] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 05:19:34,247 INFO 127.0.0.1 - - [05/Dec/2026 05:19:34] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:19:37,158 INFO predict archivo=7330-trane-cgax-060-ln.jpg clase=Grundfos conf=0.7776 lat_ms=834.2
+2026-12-05 05:19:37,159 INFO 127.0.0.1 - - [05/Dec/2026 05:19:37] "POST /predict HTTP/1.1" 200 -
+2026-12-05 05:19:39,219 INFO 127.0.0.1 - - [05/Dec/2026 05:19:39] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 05:19:56,299 INFO 127.0.0.1 - - [05/Dec/2026 05:19:56] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:19:58,377 INFO 127.0.0.1 - - [05/Dec/2026 05:19:58] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:20:00,452 INFO 127.0.0.1 - - [05/Dec/2026 05:20:00] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 05:22:51,716 INFO 127.0.0.1 - - [05/Dec/2026 05:22:51] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:22:53,769 INFO 127.0.0.1 - - [05/Dec/2026 05:22:53] "POST /chat HTTP/1.1" 200 -
+2026-12-05 05:22:55,809 INFO 127.0.0.1 - - [05/Dec/2026 05:22:55] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 05:24:47,483 INFO 127.0.0.1 - - [05/Dec/2026 05:24:47] "GET /health HTTP/1.1" 200 -
+2026-12-05 05:24:49,531 INFO 127.0.0.1 - - [05/Dec/2026 05:24:49] "GET /metrics HTTP/1.1" 200 -
+2026-12-05 08:08:19,967 INFO 192.168.100.22 - - [05/Dec/2026 08:08:19] "GET / HTTP/1.1" 200 -
+2026-12-05 08:08:37,408 INFO 192.168.100.22 - - [05/Dec/2026 08:08:37] "[33mPOST /mcp HTTP/1.1[0m" 404 -
+2026-12-05 08:08:37,411 INFO 192.168.100.22 - - [05/Dec/2026 08:08:37] "[33mPOST /mcp HTTP/1.1[0m" 404 -
+2026-12-05 08:08:37,413 INFO 192.168.100.22 - - [05/Dec/2026 08:08:37] "[31m[1mGET / HTTP/1.1[0m" 400 -
+2026-12-05 08:08:37,416 INFO 192.168.100.22 - - [05/Dec/2026 08:08:37] "[33mGET /loginMsg.js HTTP/1.1[0m" 404 -
+2026-12-05 08:08:37,417 INFO 192.168.100.22 - - [05/Dec/2026 08:08:37] "[33mGET /cgi/get.cgi?cmd=home_login HTTP/1.1[0m" 404 -

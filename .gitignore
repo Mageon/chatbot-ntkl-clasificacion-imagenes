@@ -25,15 +25,10 @@ ENV/
 .DS_Store
 Thumbs.db
 
-# Logs
-*.log
-
-# Model files (large)
-*.keras
-*.h5
-*.pkl
-modelos/*.keras
-modelos/*.h5
+# Model files (large - excluded from repo)
+# Nota: Los modelos se entregan por separado si son necesarios
+# *.keras
+# *.h5
 
 # Data / images (large or private)
 imgs/*.rar
