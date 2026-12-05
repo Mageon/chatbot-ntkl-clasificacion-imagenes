@@ -203,6 +203,87 @@ Crea archivo `.env` (no se sube a Git):
 MODEL_PATH=modelos/clasificador_grundfos.keras
 ```
 
+## ☁️ Despliegue en la Nube
+
+### Arquitectura de Despliegue
+
+```
+GitHub → Streamlit Community Cloud (Frontend)
+              ↓
+Cloudflare Tunnel (API_URL) → Flask API en servidor local
+```
+
+### Streamlit Community Cloud
+
+1. Ve a https://share.streamlit.io/
+2. Conecta tu repositorio de GitHub
+3. Selecciona el repositorio: `Mageon/chatbot-ntkl-clasificacion-imagenes`
+4. Especifica el archivo principal: `app.py`
+5. En Settings → Secrets, agrega:
+   - `API_URL`: URL del Cloudflare Tunnel (se configura después de iniciar el túnel)
+
+### Configuración de .streamlit
+
+**.streamlit/secrets.example.toml** (plantilla - NO se sube credenciales reales):
+```toml
+[server]
+headless = true
+port = $PORT
+enableCORS = false
+
+# API URL para conectar con el backend Flask
+# En Streamlit Cloud, configura esta variable en Settings → Secrets
+API_URL = "https://TU_URL_CLOUDFLARE_TUNNEL.subdomain.trycloudflare.com"
+
+[theme]
+primaryColor = "#0066CC"
+backgroundColor = "#FFFFFF"
+```
+
+**.streamlit/config.toml** (configuración del servidor):
+```toml
+[server]
+headless = true
+enableCORS = false
+port = $PORT
+
+[ui]
+hideStreamlitFooter = true
+hideDefaultSidebar = false
+```
+
+### Despliegue del API Flask con Cloudflare Tunnel
+
+**Requisitos previos:**
+- Modelo entrenado en `modelos/clasificador_grundfos.keras`
+- cloudflared-windows-amd64.exe en el directorio del proyecto
+
+**Método 1: Script automático (Windows)**
+```cmd
+deploy.bat
+```
+El script iniciará automáticamente el API y el túnel.
+
+**Método 2: Manual**
+
+1. Inicia el API con gunicorn:
+   ```bash
+   gunicorn -c gunicorn_config.py api:app
+   ```
+
+2. En otra terminal, inicia el túnel:
+   ```bash
+   cloudflared-windows-amd64.exe tunnel --url http://localhost:5000
+   ```
+
+3. Cuando cloudflared genere una URL (ej: `https://abc123.trycloudflare.com`):
+   - Actualiza `.streamlit/secrets.toml` con: `API_URL = "https://abc123.trycloudflare.com"`
+   - Sube los cambios a GitHub: `git add . && git commit -m "config: API_URL" && git push`
+
+4. En Streamlit Cloud, ve a Settings → Secrets y actualiza la variable `API_URL` con la URL del túnel
+
+**Nota:** Cloudflare Tunnel genera URLs efímeras que cambian cada vez que se reinicia. Para URLs persistentes, considera usar un servidor permanente.
+
 ## Licencia
 
 Proyecto académico - Maestría Módulo 2

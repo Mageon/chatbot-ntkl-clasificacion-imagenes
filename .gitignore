@@ -48,6 +48,9 @@ imgs/test/
 start_api.sh
 cloudflare_tunnel.sh
 
+# Deployment scripts (local - no subir scripts de despliegue)
+deploy.bat
+
 # Cache directories
 .cache/
 dist/
