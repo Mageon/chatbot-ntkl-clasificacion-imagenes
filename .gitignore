@@ -37,8 +37,16 @@ imgs/test/
 # Logs
 *.log
 
-# Streamlit cache
-.streamlit/
+# Streamlit cache (excepto archivos de configuración)
+.streamlit/cache/
+.streamlit/media/
+
+# Streamlit secrets (credenciales reales - no se suben)
+.streamlit/secrets.toml
+
+# Shell scripts (local - no subir scripts de despliegue)
+start_api.sh
+cloudflare_tunnel.sh
 
 # Cache directories
 .cache/
