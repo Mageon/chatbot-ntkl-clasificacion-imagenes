@@ -1,0 +1,4 @@
+final
+clasificar imagen
+imgs\test\tabliczka-znamionowa\ZS_2024_00374-P51360-1c616d26-fff6-456c-889b-89dcd83dcaef_jpg.rf.280f625f324d5183697e926363f7287d.jpg
+salir

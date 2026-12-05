@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Model files (large)
+*.keras
+*.h5
+*.pkl
+modelos/*.keras
+modelos/*.h5
+
+# Data / images (large or private)
+imgs/*.rar
+imgs/test/
+
+# Test artifacts
+test_*.py*.zip
