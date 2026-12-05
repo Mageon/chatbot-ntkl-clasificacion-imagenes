@@ -61,7 +61,7 @@ print()
 print('5. CLASIFICACION DE IMAGEN:')
 print(f'  Clasificador disponible: {CLASIFICADOR_DISPONIBLE}')
 if CLASIFICADOR_DISPONIBLE:
-    test_dir = r'imgs\test\tabliczka-znamionowa'
+    test_dir = r'imgs\test\placas_test'
     files = os.listdir(test_dir)
     if files:
         test_file = os.path.join(test_dir, files[0])
