@@ -222,6 +222,8 @@ Cloudflare Tunnel (API_URL) → Flask API en servidor local
 5. En Settings → Secrets, agrega:
    - `API_URL`: `https://dried-intense-parenting-openings.trycloudflare.com`
 
+> **IMPORTANTE:** El archivo `.streamlit/secrets.toml` local **NO se sube a GitHub/Streamlit Cloud** (está en `.gitignore` por seguridad). Debes configurar esta variable **manualmente en la UI de Streamlit Cloud** (Settings → Secrets) para que el frontend pueda conectarse al API de Flask desplegado vía Cloudflare Tunnel.
+
 ### Configuración de .streamlit
 
 **.streamlit/secrets.example.toml** (plantilla - NO se sube credenciales reales):
